@@ -1,4 +1,4 @@
-1. GROUP BY and HAVING (Find duplicates)
+### 1. GROUP BY and HAVING (Find duplicates)
 id is the primary key column for this table. Each row of this table contains an email. The emails will not contain uppercase letters.
 
 ![image](https://user-images.githubusercontent.com/27412101/211729087-22a3b619-abb4-4ad6-9309-366d55329fad.png)
@@ -7,5 +7,14 @@ id is the primary key column for this table. Each row of this table contains an 
     FROM Person
     GROUP BY email   
     HAVING count( email) > 1
+
+### 2. Different Types of SQL JOINs
+Here are the different types of the JOINs in SQL:
+_(INNER) JOIN: Returns records that have matching values in both tables_
+_LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table_
+_RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table_
+_FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table_
+
+![image](https://user-images.githubusercontent.com/27412101/211739781-8bbd7397-89cd-4f9b-857b-0d7e8312c1f9.png)
 
  
