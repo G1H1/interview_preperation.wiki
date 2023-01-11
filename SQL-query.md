@@ -17,4 +17,10 @@ _FULL (OUTER) JOIN: Returns all records when there is a match in either left or 
 
 ![image](https://user-images.githubusercontent.com/27412101/211739781-8bbd7397-89cd-4f9b-857b-0d7e8312c1f9.png)
 
- 
+### 3. Join problem 
+![image](https://user-images.githubusercontent.com/27412101/211741563-a2e851ea-d18b-4993-9ac3-259ff2aca412.png)
+
+`     SELECT Customers.name As Customers `
+     `FROM Customers `
+     `LEFT JOIN Orders ON  Customers.id = Orders.customerId `
+     `WHERE Orders.customerId is null;` 
