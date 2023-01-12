@@ -27,7 +27,22 @@ Explanation: Choosing {3,7} will make the new array [5,5,5,2,2] which has size 5
 Example 2:
 Input: arr = [7,7,7,7,7,7]
 Output: 1   Explanation: The only possible set you can choose is {7}. This will make the new array empty.
+    public int minSetSize(int[] a) {
+        Map<Integer, Integer> m = new HashMap<>();
+        for (int n : a) 
+            m.put(n, m.getOrDefault(n, 0) + 1);
+        PriorityQueue<Integer> pq = new PriorityQueue<>((c, d) -> d - c);
+        for (int n : m.keySet()) pq.offer(m.get(n));
+        int res = 0, sum = 0;
+        while(!pq.isEmpty()){
+            sum += pq.poll();
+            res++;
+            if (sum >= (a.length + 1) / 2) return res;
+        }
+        return 0;
+    }
 
+### 3. find subarray which has max sum 
     class GFG {
 	static int maxSubArraySum(int a[], int size)
 	{
