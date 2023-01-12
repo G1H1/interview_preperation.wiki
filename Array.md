@@ -1,4 +1,4 @@
-1. Given an integer array nums and an integer val, remove all occurrences of val in nums [in-place](https://en.wikipedia.org/wiki/In-place_algorithm). The relative order of the elements may be changed.
+### 1. Given an integer array nums and an integer val, remove all occurrences of val in nums [in-place](https://en.wikipedia.org/wiki/In-place_algorithm). The relative order of the elements may be changed.
 
 Input: nums = [3,2,2,3], val = 3
 Output: 2, nums = [2,2,_,_]
