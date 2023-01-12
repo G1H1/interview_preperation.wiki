@@ -1,3 +1,4 @@
+
 ### 1. Given a String of characters as input, find the **first non-repeating character** in the string.  
 
 Example 1: Lullaby     In this example, L is repeated three times. The first non-repeating character encounter occurs when we reach the character u. 
