@@ -27,6 +27,7 @@ Explanation: Choosing {3,7} will make the new array [5,5,5,2,2] which has size 5
 Example 2:
 Input: arr = [7,7,7,7,7,7]
 Output: 1   Explanation: The only possible set you can choose is {7}. This will make the new array empty.
+
     public int minSetSize(int[] a) {
         Map<Integer, Integer> m = new HashMap<>();
         for (int n : a) 
