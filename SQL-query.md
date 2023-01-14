@@ -24,3 +24,12 @@ _FULL (OUTER) JOIN: Returns all records when there is a match in either left or 
      `FROM Customers `
      `LEFT JOIN Orders ON  Customers.id = Orders.customerId `
      `WHERE Orders.customerId is null;` 
+
+### 4. Department Highest Salary form two tables (Sub query )
+
+![image](https://user-images.githubusercontent.com/27412101/212450892-134808dd-8250-4e3f-aa8a-bd15288b8493.png)
+
+    SELECT d.name As Department, e.name As Employee, e.salary As Salary
+    FROM Employee e, Department d
+    WHERE e.departmentId = d.id AND 
+    e.salary = (SELECT MAX(e1.salary) FROM Employee e1 WHERE e1.departmentId = d.id)
