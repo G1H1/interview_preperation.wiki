@@ -75,7 +75,7 @@ Output: 1   Explanation: The only possible set you can choose is {7}. This will 
 	}
     }
 
-4. Find First and Last Position of Element in Sorted Array
+### 4. Find First and Last Position of Element in Sorted Array
 Input: nums = [5,7,7,8,8,10], target = 8
 Output: [3,4]
 Input: nums = [5,7,7,8,8,10], target = 6
@@ -83,4 +83,35 @@ Output: [-1,-1]
 Input: nums = [], target = 0
 Output: [-1,-1]
 
-
+`    class Solution {`
+    `public int[] searchRange(int[] nums, int target) {`
+        
+        `if(nums.length == 0){return new int[] {-1,-1};}`
+        `//if array is sorted=> find mid of the element check if its less or equal than target `
+        `int midIndex = nums.length/2;`
+        `if(midIndex < target)// check midIndex to (nums.length -1)`
+        `{`
+            `return Solution.halfSort(midIndex, nums.length -1, nums, target);`
+        `}`
+        `else if(midIndex >= target)// check 0 to midIndex`
+        `{`
+            `return Solution.halfSort(0, midIndex, nums, target);`
+        `}`
+    `return new int[] {-1,-1};`
+    `}`
+    `public static int[] halfSort(int start, int end, int[] nums, int target){`
+        `int count1 =0, count2=0;`
+        `int s=0, e=0;`
+        `for(int i=start; i <= end; i++){`
+            `if(nums[i] == target && count1 == 0){`
+                `count1++;`
+                `s= i;`
+            `}else if(nums[i] == target && count2 == 0){`
+                `count2++;`
+                `e= i;`
+            `}`
+        `}`
+    `if(s==0 && e==0){return new int[] {-1,-1};}`
+        `return new int[] {s, e};`
+    `}`
+    `}`
