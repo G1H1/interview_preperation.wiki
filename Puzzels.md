@@ -1,0 +1,4 @@
+### 1. A blind man is alone on a deserted island. He has two blue pills and two red pills. He must take exactly one red pill and one blue pill or he will die.
+https://www.geeksforgeeks.org/puzzle-blind-man-and-pills/
+### 2. There is a room with a door (closed) and three light bulbs inside the room. Outside the room, there are three switches, connected to the bulbs. You may manipulate the switches as you wish, but once you open the door you can’t change them. All bulbs are in working condition and you can open the door only once. Identify each switch with respect to its bulb.
+https://www.geeksforgeeks.org/puzzle-7-3-bulbs-and-3-switches/ 
