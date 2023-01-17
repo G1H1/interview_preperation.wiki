@@ -26,3 +26,8 @@ it's a combination of three annotations
 * @Configuration
 * @EnableAutoConfiguration
 * @ComponentScan
+
+6. What is the difference between @Configuration and @EnableAutoConfiguration
+* @EnableAutoConfiguration: enable Spring Boot’s auto-configuration mechanism{jar dependencies}
+* @Configuration: allow to register extra beans in the context or import additional configuration classes
+
