@@ -33,3 +33,30 @@ _FULL (OUTER) JOIN: Returns all records when there is a match in either left or 
     FROM Employee e, Department d
     WHERE e.departmentId = d.id AND 
     e.salary = (SELECT MAX(e1.salary) FROM Employee e1 WHERE e1.departmentId = d.id)
+
+
+### 5. N:N table designing 
+
+T1: Author {Id, name , description}
+T2: Book (Id, name , details }
+
+An author can write multiple books and A Book can have multiple authors 
+so its n:n relationship how to design this relationship in DBMS table 
+
+Answer: In DBMS, you cannot directly implement n:n i.e. many to many relationship that needs to be converted to 1:n by introducing 3rd table called Join table (Mapping/ Junction table)
+
+Database schema :
+T3 : JoinAB
+
+
+
+|Table name | Colum | Role|
+|Author |id(PK) | Master table |
+|Book | id(PK) | Maseter table |
+|Author_Book | author_id(FK) , book_id (FK) | Join table|
+
+
+
+kk
+
+ 
