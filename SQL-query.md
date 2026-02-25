@@ -45,18 +45,81 @@ so its n:n relationship how to design this relationship in DBMS table
 
 Answer: In DBMS, you cannot directly implement n:n i.e. many to many relationship that needs to be converted to 1:n by introducing 3rd table called Join table (Mapping/ Junction table)
 
-Database schema :
-T3 : JoinAB
+Database schema:
+
+|Table name | Colum                         | Role          |
+|-----------|-------------------------------|---------------|
+|Author     |id(PK)                         | Master table  |
+|Book       | id(PK)                        | Maseter table |
+|Author_Book | author_id(FK) , book_id (FK) | Join table    |
 
 
+The table acts as a pure Bridge Table. Its only job is to map IDs to IDs.
+Column 1: author_id (Points to Author)
+Column 2: book_id (Points to Book)
 
-|Table name | Colum | Role|
-|Author |id(PK) | Master table |
-|Book | id(PK) | Maseter table |
-|Author_Book | author_id(FK) , book_id (FK) | Join table|
+ 1. Create the Author table
+
+`CREATE TABLE Author (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    detail TEXT
+);`
+
+ 2. Create the Book table
+
+`CREATE TABLE Book (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    description TEXT
+);`
+
+3. Create the Junction Table to handle the n:n relationship
+
+`CREATE TABLE Author_Book (
+    author_id INT,
+    book_id INT,
+    PRIMARY KEY (author_id, book_id), -- Composite Primary Key
+    FOREIGN KEY (author_id) REFERENCES Author(id) ON DELETE CASCADE,
+    FOREIGN KEY (book_id) REFERENCES Book(id) ON DELETE CASCADE
+);`
 
 
+In SpringBoot 
 
-kk
+`@Entity
+public class Author {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String detail;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+        name = "Author_Book", // The name of the Junction Table
+        joinColumns = @JoinColumn(name = "author_id"), // Column for Author
+        inverseJoinColumns = @JoinColumn(name = "book_id") // Column for Book
+    )
+    private List<Book> books = new ArrayList<>();
+
+    // Getters and Setters
+}`
+
+`@Entity
+public class Book {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String description;
+
+    @ManyToMany(mappedBy = "books") // Refers to the 'books' field in Author class
+    private List<Author> authors = new ArrayList<>();
+
+    // Getters and Setters
+}`
 
  
