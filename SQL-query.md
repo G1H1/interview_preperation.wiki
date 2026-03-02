@@ -122,4 +122,17 @@ public class Book {
     // Getters and Setters
 }`
 
- 
+### # 4.  What is pagination in DBMS 
+In DBMS (Database Management Systems), pagination refers to the process of dividing large query results into smaller, manageable chunks (pages) instead of retrieving everything at once. This is especially important when dealing with huge datasets, as it improves performance and user experience. **LIMIT and OFFSET **
+
+ -- Page 1 (records 1–10) 
+
+`SELECT * FROM Employees ORDER BY EmployeeID LIMIT 10 OFFSET 0; `
+
+-- Page 2 (records 11–20) 
+
+`SELECT * FROM Employees ORDER BY EmployeeID LIMIT 10 OFFSET 10;` 
+
+-- Page 3 (records 21–30) 
+
+`SELECT * FROM Employees ORDER BY EmployeeID LIMIT 10 OFFSET 20;`
