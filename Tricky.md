@@ -1,4 +1,4 @@
-1. Difference between fail-fast and fail-safe and ArrayList and Lisnked List
+### 1. Difference between fail-fast and fail-safe and ArrayList and Lisnked List
 
 |Feature | Fail-Fast | Fail-Safe (Safe-Failure)
 -- | -- | --
@@ -65,3 +65,72 @@ Deep Copy (Complex Objects) | Creating new instances of every object inside the 
 
 Done
 ***
+
+### 2. if multiple overloading function with wrapper class as parameter and i pass the input null wt happens
+
+Scenario | Parameters | Result of passing null | Reason
+-- | -- | -- | --
+Hierarchy | Object vs String | String | Most specific class wins.
+Siblings | Integer vs String | Compile Error | Ambiguous; no "most specific" relationship.
+Mixed | int vs Integer | Integer | Primitive cannot accept null.
+Siblings | Integer vs Double | Compile Error | Both are equal siblings under Number.
+
+
+The Hierarchical Scenario (The "Most Specific" Rule)
+If one class is a subclass of another, the compiler picks the Subclass because it is more specific than the parent.
+
+_public void test(Object o) { System.out.println("Object"); }_
+_public void test(String s) { System.out.println("String"); }_
+
+_// Calling test(null) prints: "String"_
+
+Why? String is a more specific version of Object. The compiler always tries to be as specific as possible
+
+The Wrapper Class Scenario (The "Ambiguous" Error)
+If you have multiple Wrapper classes that are at the same level (siblings), the compiler cannot decide which one is better.
+
+_public void display(Integer i) { ... }_
+_public void display(Double d) { ... }_
+
+_// Calling display(null) results in a: Compile-Time Error_
+The Error: The method display(Integer) is ambiguous for the type...
+
+Why? Integer and Double are both children of Number, but they are siblings to each other. null is a valid value for both, so the compiler doesn't know which path to take.
+
+The Primitive vs. Wrapper Scenario
+If you mix primitives and wrappers, the compiler will choose the one that can actually hold a null.
+
+_public void check(int i) { ... }_
+_public void check(Integer i) { ... }_
+
+_// Calling check(null) prints: "Integer"_
+
+**Architect's Solution: How to fix the "Ambiguity"?**
+If you are an Architect and you encounter this "Ambiguity" in a legacy codebase, you have two ways to fix it:
+
+Casting: Explicitly tell the compiler which one you want.
+obj.display((Integer) null);
+
+Explicit Method Names: As a Lead Developer, I would argue that if null causes this much confusion, the methods shouldn't be overloaded with just a single parameter. Use displayInteger(Integer i) and displayDouble(Double d) to improve Code Readability.
+
+`What if you have display(long l) and display(Integer i) and you pass display(10)? Does it go to the primitive long (Widening) or the Integer (Autoboxing)?`
+
+`Would you like to see the "Priority Order" the Java compiler follows for Widening vs. Autoboxing?`
+
+When you call display(10), the input 10 is an int literal. The compiler has two choices:
+
+Widen it from int to long.
+
+Autobox it from int to Integer.
+
+The Answer: It goes to display(long l). Widening beats Autoboxing.
+
+Priority | Mechanism | Example (Input: int) | Why?
+-- | -- | -- | --
+1st | Widening | long, float, double | Backward compatibility. Widening has existed since Java 1.0.
+2nd | Autoboxing | Integer | Introduced in Java 5. The compiler prefers older rules over newer ones.
+3rd | Varargs | int... | Considered the "last resort" because it is the most generic.
+
+Done
+***
+ 
