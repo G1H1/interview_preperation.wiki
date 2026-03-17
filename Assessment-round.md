@@ -32,6 +32,19 @@ none | Throws an exception if no offset is found for the consumer group.
 
 * Difference between cassandra and couch-base
 
+Feature | Apache Cassandra | Couchbase
+-- | -- | --
+Data Model | Wide-Column Store: Schema-flexible but requires predefined tables/columns. | Document Store: Schema-less JSON documents.
+Primary Use Case | Massive write-heavy data, Time-series, IoT, Logging. | High-performance Web/Mobile apps, Session storage, Caching.
+Architecture | Masterless (P2P): All nodes are equal; no single point of failure. | Master-Slave (vBuckets): Uses automated failover for partitioned data.
+Query Language | CQL (SQL-like but limited). No JOINS, no Aggregations. | N1QL (Full SQL for JSON). Supports JOINS and sub-queries.
+Read/Write Path | Optimized for Writes (LSM Tree). Writes are never blocked. | Optimized for Reads (Memory-first). Built-in managed cache.
+Consistency | Tunable: You choose (One, Quorum, All) per query. | Strongly Consistent for single documents by default.
+Indexing | Secondary indexes are weak; requires "Query-first" data modeling. | Powerful Global Secondary Indexes (GSI) and Full-Text Search.
+Scaling | Linear Scaling: Add nodes to increase capacity equally. | Multi-Dimensional Scaling: Assign specific services (Query, Data, Index) to specific nodes.
+Replication | Multi-DC (Data Center) replication is a core strength. | XDCR (Cross-Datacenter Replication) available but more complex.
+Transactions | Lightweight Transactions (LWT) using Paxos (High latency). | Supports ACID transactions across multiple documents.
+
 * Why cassandra is used in ur system
 
 * Code review should be clear and direct
