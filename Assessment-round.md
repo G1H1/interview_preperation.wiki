@@ -22,10 +22,6 @@ earliest | Starts from the very first message available in the partition.
 latest (Default) | Starts from the next message that arrives after the consumer starts.
 none | Throws an exception if no offset is found for the consumer group.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
 * Explain how kafka works
 
 * Difference between cassandra and couch-base
