@@ -14,6 +14,12 @@ Questions:
 
 * Can consumer read data from 2 partition
 
+If you have... | Then... | Result
+-- | -- | --
+2 Partitions + 1 Consumer | Consumer takes both. | No Parallelism. (One thread does all).
+2 Partitions + 2 Consumers | Each takes one. | True Parallelism. (Fast).
+2 Partitions + 3 Consumers | 2 take one, 1 sits idle. | Waste of Resources.
+
 * What config parameter is used for reading the data from beginning when system restarts
 
 Value | What happens?
